@@ -15,26 +15,17 @@
  * limitations under the License.
  */
 
-package rkr.simplekeyboard.inputmethod.latin.utils;
+package rkr.simplekeyboard.inputmethod.latin.utils
 
-import android.os.Handler;
-import android.os.Looper;
+import android.os.Handler
+import android.os.Looper
+import java.lang.ref.WeakReference
 
-import java.lang.ref.WeakReference;
+open class LeakGuardHandlerWrapper<T : Any> @JvmOverloads constructor(
+    ownerInstance: T,
+    looper: Looper = requireNotNull(Looper.myLooper())
+) : Handler(looper) {
+    private val ownerInstanceRef = WeakReference(ownerInstance)
 
-public class LeakGuardHandlerWrapper<T> extends Handler {
-    private final WeakReference<T> mOwnerInstanceRef;
-
-    public LeakGuardHandlerWrapper(final T ownerInstance) {
-        this(ownerInstance, Looper.myLooper());
-    }
-
-    public LeakGuardHandlerWrapper(final T ownerInstance, final Looper looper) {
-        super(looper);
-        mOwnerInstanceRef = new WeakReference<>(ownerInstance);
-    }
-
-    public T getOwnerInstance() {
-        return mOwnerInstanceRef.get();
-    }
+    fun getOwnerInstance(): T? = ownerInstanceRef.get()
 }

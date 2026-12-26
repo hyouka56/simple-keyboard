@@ -15,21 +15,16 @@
  * limitations under the License.
  */
 
-package rkr.simplekeyboard.inputmethod.latin.utils;
+package rkr.simplekeyboard.inputmethod.latin.utils
 
-import android.content.Context;
-import android.view.ContextThemeWrapper;
+import android.content.Context
+import android.view.ContextThemeWrapper
+import rkr.simplekeyboard.inputmethod.R
 
-import rkr.simplekeyboard.inputmethod.R;
-
-public final class DialogUtils {
-    private DialogUtils() {
-        // This utility class is not publicly instantiable.
-    }
-
-    public static Context getPlatformDialogThemeContext(final Context context) {
-        // Because {@link AlertDialog.Builder.create()} doesn't honor the specified theme with
-        // createThemeContextWrapper=false, the result dialog box has unneeded paddings around it.
-        return new ContextThemeWrapper(context, R.style.platformDialogTheme);
-    }
+object DialogUtils {
+    // AlertDialog.Builder.create() ignores the theme when createThemeContextWrapper=false,
+    // which leaves unneeded padding around the dialog.
+    @JvmStatic
+    fun getPlatformDialogThemeContext(context: Context): Context =
+        ContextThemeWrapper(context, R.style.platformDialogTheme)
 }

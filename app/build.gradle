@@ -31,9 +31,6 @@ android {
         }
     }
 
-    // This module contains Java sources only; avoid creating Kotlin compiler tasks.
-    enableKotlin = false
-
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
